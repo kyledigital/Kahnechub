@@ -1,0 +1,17 @@
+# Remove unreleased campaign assets from the GitHub Pages output only.
+# Preserve the Jekyll 3 default excludes when specifying an explicit list.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - assets/video-review/national-v9.mp4
+  - assets/video-review/national-v9-400.webp
+  - assets/video-review/national-v9-800.webp
+  - assets/video-review/national-v9.jpg
+  - assets/video-review/kahnec-studio-showreel.mp4
+  - assets/video-review/kahnec-studio-showreel-400.webp
+  - assets/video-review/kahnec-studio-showreel-800.webp
