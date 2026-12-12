@@ -1,0 +1,13 @@
+/* The VWPlus screenshot travels between the two pages. Text and nav remain live. */
+@media (prefers-reduced-motion: no-preference) {
+  #vwplus-case .picture > img { view-transition-name: vwplus-frame; }
+  ::view-transition-group(vwplus-frame) { animation-duration: .36s; animation-timing-function:cubic-bezier(.22,.75,.18,1) }
+  ::view-transition-old(vwplus-frame), ::view-transition-new(vwplus-frame) { height:100%; object-fit:cover; object-position:top; }
+}
+html[data-returning] { scroll-behavior: auto !important }
+html[data-returning] :is(.project, .intro > *, .work-heading, [data-reveal], .reveal-mask) { animation:none !important; transition:none !important; }
+
+/* A direct project URL can focus a whole section. Give its heading the
+   location cue without drawing a screen-sized outline around the section. */
+#results :is(.proof-panel,#brand-camp):target:focus { outline:none!important; }
+#results :is(.proof-panel,#brand-camp):target:focus-visible h3:first-of-type { text-decoration:underline; text-underline-offset:.15em; text-decoration-thickness:.035em; }

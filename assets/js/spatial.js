@@ -2,9 +2,13 @@
   'use strict';
   const videos = {"cyber": {"title": "Enersave · Cyber Monday", "category": "Promotional video", "duration": "0:20", "group": "brand"}, "fruit-pomegranate": {"title": "Pomegranate", "category": "Arbor Day campaign · Antigua & Barbuda", "duration": "0:34", "group": "animation", "portrait": true}, "fruit-sugar-apple": {"title": "Sugar Apple", "category": "Arbor Day campaign · Antigua & Barbuda", "duration": "0:37", "group": "animation", "portrait": true}, "fruit-avocado": {"title": "Avocado", "category": "Arbor Day campaign · Antigua & Barbuda", "duration": "0:33", "group": "animation", "portrait": true}, "gift": {"title": "Enersave · Gift Pays Back", "category": "Seasonal animation", "duration": "0:30", "group": "animation"}, "enersave": {"title": "Enersave · Two Dads", "category": "Animated explainer", "duration": "0:30", "group": "animation"}, "signal": {"title": "Signal Flo", "category": "Brand motion", "duration": "0:55", "group": "animation", "portrait": true}, "antigua": {"title": "Life in Antigua", "category": "Travel film", "duration": "1:02", "group": "stories", "portrait": true}, "hummingbird": {"title": "Hummingbird", "category": "Nature storytelling", "duration": "1:29", "group": "stories", "portrait": true}, "bold-ones-walkthrough": {"title": "National Bold Ones 2027", "category": "Application walkthrough", "duration": "0:28", "group": "brand", "portrait": true}};
   const dialog=document.querySelector('#video-dialog'),slot=document.querySelector('#player-slot');
+  videos['bold-ones-walkthrough-feed']={...videos['bold-ones-walkthrough'], category:'Application walkthrough · Feed cut'};
   let trigger=null;
-  document.querySelectorAll('[data-video]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-video]').forEach(button=>button.addEventListener('click',event=>{
+    if(button.tagName==='A') event.preventDefault();
     trigger=button;
+    button.dataset.filmSource='';
+    dialog.classList.toggle('portrait-player', !!videos[button.dataset.video].portrait);
     const id=button.dataset.video,v=videos[id];
     document.querySelector('#video-title').textContent=v.title;
     document.querySelector('#video-error').hidden=true;
@@ -15,7 +19,9 @@
     document.querySelector('#video-category').textContent=v.category;
     player.src=`assets/video-review/${id}.mp4`;
     player.setAttribute('aria-label',v.title);
-    player.addEventListener('error',()=>document.querySelector('#video-error').hidden=false);
+    player.addEventListener('error',()=>{
+      if(player.isConnected) document.querySelector('#video-error').hidden=false;
+    });
     slot.replaceChildren(player);dialog.showModal();
     document.body.style.overflow='hidden';
     // Playback begins only from this explicit Play/Watch action.
@@ -23,7 +29,21 @@
   }));
 
   if(!('closedBy' in HTMLDialogElement.prototype)) dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-  dialog.addEventListener('close',()=>{const player=slot.querySelector('video');if(player){player.pause();player.removeAttribute('src');player.load();}slot.replaceChildren();document.body.style.overflow='';trigger?.focus();});
+  dialog.addEventListener('close',()=>{
+    const player=slot.querySelector('video');
+    if(player){
+      player.pause();
+      slot.replaceChildren();
+      player.removeAttribute('src');
+      player.load();
+    }
+    document.body.style.overflow='';
+    if(trigger) {
+      delete trigger.dataset.filmSource;
+      trigger.focus({preventScroll:true});
+    }
+  });
+  window.addEventListener('pagehide',()=>{ if(dialog.open) dialog.close(); });
 
   // Gallery. Movement is layered through CSS variables so no layer overwrites another:
   //   --dx/--dy  drag offset            (stage)   } both feed each card's `translate`,
@@ -41,7 +61,49 @@
   function clearTilt(){if(!tilted)return;tilted.style.removeProperty('--tx');tilted.style.removeProperty('--ty');tilted=null;}
   function clearPointer(){pointer=null;stage.style.setProperty('--px','0px');stage.style.setProperty('--py','0px');clearTilt();}
   function reset(){clearTimeout(settleTimer);stage.classList.remove('dragging','settling');drag=null;setDrag(0,0);clearPointer();}
-  function setView(view){work.classList.toggle('list',view==='list');work.classList.toggle('gallery',view==='gallery');gallery.setAttribute('aria-pressed',view==='gallery');list.setAttribute('aria-pressed',view==='list');reset();}
+  // FLIP only the images. The destination is interactive even mid-transition.
+  const cards=[...stage.querySelectorAll('.project')];
+  const pictures=cards.map(card=>card.querySelector('.picture'));
+  const animations=new Set();
+  const motionAllowed=()=>!reduceMotion.matches && !document.documentElement.hasAttribute('data-returning');
+  function animate(node,frames,timing) {
+    const animation=node.animate(frames,timing);
+    animations.add(animation);
+    animation.finished.catch(()=>{}).finally(()=>animations.delete(animation));
+  }
+  function clearAnimations(){
+    for (const animation of animations) animation.cancel();
+    animations.clear();
+  }
+  function setView(view) {
+    if (work.classList.contains(view)) return;
+    const move=motionAllowed() && !!stage.animate;
+    const previous=move?pictures.map(p=>p.getBoundingClientRect()):null;
+    clearAnimations();
+    stage.dataset.rearranged='';
+    reset();
+    work.classList.toggle('list',view==='list');
+    work.classList.toggle('gallery',view==='gallery');
+    gallery.setAttribute('aria-pressed',String(view==='gallery'));
+    list.setAttribute('aria-pressed',String(view==='list'));
+    if (!move) return;
+    const next=pictures.map(p=>p.getBoundingClientRect());
+    pictures.forEach((picture,i)=>{
+      const a=previous[i],b=next[i];
+      if(!a.width || !b.width) return;
+      const x=a.x+a.width/2-b.x-b.width/2, y=a.y+a.height/2-b.y-b.height/2;
+      const angle=getComputedStyle(cards[i]).getPropertyValue('--rotation') || '0deg';
+      animate(picture,[
+        {translate:x+'px '+y+'px',scale:String(Math.min(a.width/b.width,a.height/b.height)),rotate:view==='list'?angle:'0deg'},
+        {translate:'0px 0px',scale:'1',rotate:view==='list'?'0deg':angle}
+      ],{duration:355,delay:6*i,easing:'cubic-bezier(.22,.78,.23,1)',fill:'backwards'});
+      for(const label of cards[i].querySelectorAll(':scope > :not(.picture)')){
+        animate(label,[{opacity:0},{opacity:1}],{duration:170,delay:145,fill:'backwards'});
+      }
+    });
+  }
+  reduceMotion.addEventListener('change',clearAnimations);
+  window.addEventListener('resize',clearAnimations);
   gallery.addEventListener('click',()=>setView('gallery'));list.addEventListener('click',()=>setView('list'));
 
   // Pointer response: the table shifts slightly against the pointer, and the picture under it tilts towards it.
@@ -104,12 +166,13 @@
   document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
     const filter=button.dataset.filter;
     document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b===button));
+    document.querySelector('#video-grid').dataset.showing=filter;
     let count=0;
     document.querySelectorAll('.film-item').forEach(item=>{
       item.hidden=filter!=='all'&&item.dataset.category!==filter;
       if(item.hidden)return;
       // The filtered set arrives together, in order.
-      if(!reduceMotion.matches&&item.animate)item.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:320,delay:Math.min(count,7)*30,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+      if(motionAllowed()&&item.animate)item.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:280,delay:Math.min(count,5)*22,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
       count++;
     });
     document.querySelector('#film-count').textContent=count+' films';

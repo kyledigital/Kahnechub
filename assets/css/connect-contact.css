@@ -1,0 +1,209 @@
+/* Let the page breathe around a single portrait and a short, unboxed form. */
+#contact {
+  background: var(--edition-paper);
+  padding-block: clamp(36px, 5vw, 80px);
+  overflow: visible;
+}
+#contact .contact-grid {
+  width: min(90%, 1180px);
+  margin-inline: auto;
+  padding-inline: 0;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  grid-template-areas: "intro form" "alternatives alternatives" "questions questions";
+  grid-template-rows: auto;
+  gap: clamp(32px, 4vw, 60px) clamp(48px, 7vw, 110px);
+}
+#contact :is(.contact-copy, .contact-form-card, .contact-secondary) {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  color: var(--edition-ink);
+}
+#contact #contact-heading {
+  margin: 0;
+  max-width: none;
+  color: var(--edition-ink);
+  font-size: clamp(2.75rem, 5.45vw, 4.85rem);
+  line-height: .99;
+  letter-spacing: -.06em;
+}
+#contact #contact-heading em {
+  display: block;
+  color: var(--edition-violet);
+}
+#contact .contact-copy > .contact-lead {
+  margin: 20px 0 0;
+  max-width: none;
+  font-size: clamp(1rem, 1.52vw, 1.375rem);
+  color: var(--edition-muted);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+#contact .contact-person {
+  display: block;
+  border: 0;
+  padding: 0;
+  margin: clamp(22px, 2.7vw, 40px) 0 0;
+  max-width: none;
+}
+#contact .contact-person img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  border-radius: 8px;
+}
+#contact .contact-person p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: baseline;
+  color: var(--edition-muted);
+  font-size: .9375rem;
+  margin-top: 12px;
+}
+#contact .contact-person strong {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--edition-ink);
+}
+#contactForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.5vw, 22px);
+}
+#contactForm > * { min-width: 0; }
+#contactForm [hidden] { display: none; }
+#contactForm label {
+  margin: 0 0 6px;
+  color: var(--edition-ink);
+  font-size: 1rem;
+  font-weight: 550;
+}
+#contactForm label span, #contactForm .contact-field-hint, #contactForm .privacy-note {
+  color: var(--edition-muted);
+  font: 400 .875rem/1.45 var(--studio-font);
+}
+#contactForm :where(input:not([type=hidden]), select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  background: #fffdf9;
+  border: 1px solid #91869c;
+  border-radius: 6px;
+  color: var(--edition-ink);
+  font: 400 1.0625rem/1.42 var(--studio-font);
+  transition: border-color 140ms, box-shadow 140ms;
+  scroll-margin-top: 48px;
+}
+#contactForm :is(input, select, textarea):hover { border-color: var(--edition-plum); }
+#contactForm :is(input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--edition-violet);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+#contactForm .project-choice-field select {
+  padding: 12px 14px 12px 38px;
+  background-color: var(--edition-plum);
+  border-color: var(--edition-plum);
+  color: var(--edition-paper);
+  color-scheme: dark;
+  font-size: 1.125rem;
+  font-weight: 500;
+  min-height: 56px;
+  cursor: pointer;
+}
+#contactForm .project-choice-field { position: relative; }
+#contactForm .project-choice-field::after {
+  position: absolute;
+  content: "";
+  bottom: 23px;
+  left: 17px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--edition-citron);
+  pointer-events: none;
+}
+#contactForm select option { background: var(--edition-paper); color: var(--edition-ink); }
+#contactForm textarea { min-height: 124px; }
+#contactForm textarea::placeholder { color: #726876; opacity: 1; }
+#contactForm .contact-field-hint { margin: 7px 0 0; }
+#contactForm .button-primary {
+  border: 0;
+  background: var(--edition-violet);
+  color: var(--edition-paper);
+  border-radius: 6px;
+  font-size: 1.0625rem;
+  font-weight: 550;
+  min-height: 52px;
+  transition: background-color 160ms;
+}
+#contactForm .button-primary:hover { background: var(--edition-plum); }
+#contactForm .privacy-note { margin: 10px 0 0; }
+#contactForm .privacy-note a { white-space: nowrap; text-underline-offset: 3px; }
+#contactForm :is(input, textarea)[aria-invalid=true] { border-color: #9e233a; }
+#contactForm .enquiry-error { display: block; color: #9e233a; margin-top: 6px; font-size: .9375rem; }
+#contact .contact-secondary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(16px, 2.5vw, 40px);
+  padding-top: 28px;
+  border-top: 1px solid var(--edition-rule);
+}
+#contact .contact-secondary h2 {
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  margin: 0 auto 0 0;
+  letter-spacing: -.04em;
+}
+#contact .contact-secondary :is(a,button) { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; }
+#contact .contact-secondary [hidden] { display: none; }
+#contact .contact-links { margin: 0; gap: 8px clamp(16px, 2.5vw, 40px); }
+#contact .contact-guide { margin: 0; padding: 0; border: 0; }
+#contact .contact-questions { border-color: var(--edition-rule); }
+
+@media (max-width: 68rem) {
+  #contact .contact-grid { gap: 32px 42px; }
+  #contact .contact-secondary h2 { flex: 0 0 100%; }
+}
+@media (max-width: 56rem) {
+  #contact .contact-grid {
+    max-width: 660px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "form" "alternatives" "questions";
+  }
+  #contact .contact-copy {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  #contact .contact-copy > .contact-lead { margin: 0; }
+  #contact .contact-person { margin: 0; grid-column: 2; grid-row: 1 / 3; }
+  #contact .contact-person img { width: 150px; height: 120px; object-fit: cover; }
+  #contact .contact-person p { justify-content: center; margin-top: 4px; }
+  #contact .contact-person p span { display: none; }
+  #contact .contact-person strong { font-size: .875rem; }
+}
+@media (max-width: 36rem) {
+  #contact { padding-block: 28px; }
+  #contact .contact-grid { gap: 24px; }
+  #contact .contact-copy { gap: 8px; }
+  #contact #contact-heading { font-size: clamp(1.875rem, 9vw, 2.8rem); line-height: 1.03; }
+  #contact .contact-person img { width: clamp(80px, 24vw, 120px); height: auto; aspect-ratio: 1; }
+  #contactForm { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #contactForm .project-choice-field select { font-size: 1rem; }
+  #contactForm textarea { min-height: 94px; height: 96px; }
+  #contact .contact-secondary { display: grid; gap: 2px; padding-top: 22px; }
+  #contact .contact-secondary h2 { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contactForm :is(input, textarea, select, button) { transition: none; }
+}

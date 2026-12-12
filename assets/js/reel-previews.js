@@ -6,12 +6,9 @@
   const root = document.documentElement;
   const message = panel.querySelector('.reel-preview-message');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const canHover = matchMedia('(any-hover: hover)');
   let active;
-  let hoverTimer;
 
   function stop() {
-    clearTimeout(hoverTimer);
     if (!active) return;
     const { card, video, button, title } = active;
     active = null;
@@ -20,10 +17,9 @@
     button.setAttribute('aria-label', 'Play preview of ' + title);
   }
 
-  async function play(item, explicit) {
+  async function play(item) {
     stop();
     if (document.hidden || panel.hidden) return;
-    if (!explicit && (reduced.matches || root.dataset.backgroundMotion === 'paused' || navigator.connection?.saveData)) return;
 
     const { card, video, button, title } = item;
     const attempt = { ...item };
@@ -40,7 +36,7 @@
     } catch {
       if (active !== attempt) return;
       stop();
-      if (explicit) message.textContent = 'The preview for ' + title + ' could not play. Open the full reel on Instagram using its title.';
+      message.textContent = 'The preview for ' + title + ' could not play. Open the full reel on Instagram using its title.';
     }
   }
 
@@ -55,19 +51,9 @@
     button.hidden = false;
     if (inView) inView.observe(card);
 
-    card.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'mouse' || !canHover.matches || active?.card === card) return;
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => play(item, false), 150);
-    });
-    card.addEventListener('pointerleave', event => {
-      if (event.pointerType !== 'mouse') return;
-      clearTimeout(hoverTimer);
-      if (active?.card === card) stop();
-    });
     button.addEventListener('click', () => {
       if (active?.card === card) stop();
-      else play(item, true);
+      else play(item);
     });
     card.addEventListener('focusout', event => {
       if (active?.card === card && !card.contains(event.relatedTarget)) stop();

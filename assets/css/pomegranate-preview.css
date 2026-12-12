@@ -1,0 +1,17 @@
+#selected-work.gallery .project[data-video="fruit-pomegranate"] .picture {
+  inline-size: min(100%, 6.65rem);
+}
+#selected-work.gallery .project[data-video="fruit-pomegranate"] .picture img {
+  block-size: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #6c263c;
+}
+#selected-work.list .project[data-video="fruit-pomegranate"] .picture img {
+  background: #492a47;
+}
+#selected-work.gallery .project[data-video="fruit-pomegranate"] .open-label {
+  gap: .3rem;
+  padding-inline: .42rem;
+  white-space: nowrap;
+}

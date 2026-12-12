@@ -62,59 +62,16 @@ nav a,.text-link,.capability-cta,.capability-footer a,footer a{transition:color 
   .stage.dragging .project{transition:none}
   .stage.settling .project{transition:translate .9s var(--ease-spring)}
 
-  /* The whole card floats, including its caption and hit area. Pointer and drag still own translate. */
-  @supports (animation-composition: add) {
-    .gallery .stage {
-      --float-width: 4.5px;
-      --float-height: 9px;
-      --float-angle: 1.35deg;
+  /* Animate the artwork, never the location of the clickable link. */
+  @media(min-width:761px){
+    .gallery .project:nth-child(even) { --float-direction:-1; }
+    .gallery .stage:is(.dragging, [data-offscreen]), .gallery .project:is(:hover,:focus-visible,:active) { --float-state:paused; }
+    .gallery .project .picture {
+      --lift:calc(4px * var(--depth,1) * var(--float-direction,1));
+      animation: paper-float calc(4s + 1.5s * var(--depth,1)) ease-in-out calc(-1s * var(--order,0)) infinite alternate var(--float-state, var(--ambient-state,paused));
+      animation-composition:add;
     }
-    .gallery .stage > .project {
-      --float-x: calc(var(--float-width) * var(--depth, 1) * var(--float-direction, 1));
-      --float-y: calc(var(--float-height) * var(--depth, 1));
-      --float-duration: calc(3.5s + 1.8s * var(--depth, 1));
-      --float-delay: calc(-1.65s * var(--order, 0) - 2s * var(--depth, 1));
-      --project-float: project-float var(--float-duration) ease-in-out var(--float-delay) infinite alternate var(--float-state, var(--ambient-state, paused));
-      animation: var(--project-entrance), var(--project-float);
-      animation-composition: replace, add;
-    }
-    .gallery .project:nth-child(even) { --float-direction: -1; }
-    .gallery :is(.project-0, .project-2, .project-5) {
-      --float-tilt: calc(var(--float-angle) * var(--float-direction, 1));
-    }
-    .gallery .stage:is(.dragging, [data-offscreen]),
-    .gallery .project:is(:focus-visible, :active) { --float-state: paused; }
-    @media (hover: hover) and (pointer: fine) {
-      .gallery .project:hover { --float-state: paused; }
-    }
-    @media (max-width: 760px) {
-      .gallery .stage { --float-width: 1.6px; --float-height: 3.5px; --float-angle: .6deg; }
-    }
-    @keyframes project-float {
-      from { transform: translate(calc(-1 * var(--float-x)), var(--float-y)) rotate(calc(-1 * var(--float-tilt, 0deg))); }
-      to { transform: translate(var(--float-x), calc(-1 * var(--float-y))) rotate(var(--float-tilt, 0deg)); }
-    }
-  }
-
-  /* Scroll displacement adds to the entrance and idle motion on its own timeline. */
-  @supports (animation-timeline: view()) and (animation-range: entry) and (animation-composition: add) {
-    .gallery .stage {
-      view-timeline: --gallery-scroll block;
-      --gallery-travel: 72px;
-    }
-    .gallery .stage > .project {
-      animation: var(--project-entrance), var(--project-float), gallery-drift auto linear both;
-      animation-timeline: auto, auto, --gallery-scroll;
-      animation-range: normal, normal, entry 72% exit 82%;
-      animation-composition: replace, add, add;
-    }
-    @keyframes gallery-drift {
-      from { transform: translateY(0); }
-      to { transform: translateY(calc((1 - var(--depth, 1)) * var(--gallery-travel))); }
-    }
-    @media (max-width: 760px) {
-      .gallery .stage { --gallery-travel: 18px; }
-    }
+    @keyframes paper-float { from{translate:0 calc(-1 * var(--lift))} to{translate:0 var(--lift)} }
   }
 
   /* 5. Details: buttons lift slightly, and press back down. */

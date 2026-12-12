@@ -123,8 +123,6 @@
   object-fit: cover;
   display: block;
 }
-.founder-film-loop { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-.founder-film-loop[data-playing] { opacity: 1; }
 .founder-film-caption {
   display: flex;
   align-items: center;
@@ -202,13 +200,8 @@
   border-right: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .founder-window, .founder-film-link {
+  .founder-window {
     animation: founder-float 5.8s ease-in-out infinite alternate paused;
-  }
-  .founder-film-link {
-    --window-angle: 7deg;
-    animation-delay: -2s;
-    animation-duration: 7s;
   }
   .founder-window-interiors {
     animation-delay: -3s;
@@ -219,8 +212,7 @@
     animation: founder-trace 3.6s ease-in-out infinite paused;
   }
   .founder-keyframe { animation: founder-send-keyframe 3.6s ease-in-out infinite paused; }
-  [data-background-motion="running"] :is(.founder-window, .founder-film-link, .founder-pulse, .founder-keyframe) { animation-play-state: running; }
-  [data-background-motion="running"] .founder-film-link:is(:hover, :focus-visible) { animation-play-state: paused; }
+  [data-background-motion="running"] :is(.founder-window, .founder-pulse, .founder-keyframe) { animation-play-state: running; }
 }
 @keyframes founder-trace {
   0%, 12% { stroke-dashoffset: 7; }

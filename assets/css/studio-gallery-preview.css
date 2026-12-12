@@ -1,0 +1,78 @@
+.opening-services {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: .05rem 1.2rem;
+  padding: .6rem 0 0;
+  margin: .55rem 0 0;
+  list-style: none;
+}
+.opening .opening-services a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 36px;
+  color: var(--gallery-light);
+  font-size: .88rem;
+  text-decoration: underline;
+  text-decoration-color: #b39dc3;
+  text-underline-offset: .25em;
+}
+.opening .opening-services a:hover { color: var(--edition-citron); }
+.capability-panels > [role="tabpanel"] { scroll-margin-block-start: 2.75rem; }
+
+#vwplus-case .vw-preview-device {
+  position: absolute;
+  display: block;
+  width: 24%;
+  inset: auto 6% 7% auto;
+  border: 3px solid #18121f;
+  border-radius: .55rem;
+  overflow: hidden;
+  box-shadow: 0 5px 14px #150b22b3;
+  opacity: 0;
+  transform: translate(15%, 12%);
+}
+#vwplus-case .vw-preview-device img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: auto;
+}
+#vwplus-case:is(:hover, :focus) .vw-preview-device { opacity: 1; transform: none; }
+
+.project-5 .bold-plate {
+  aspect-ratio: 16 / 10;
+  background: #c8b4dc;
+}
+.project-5 .bold-art {
+  position: absolute;
+  inset: 9% 13% 8%;
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: .6rem;
+}
+.project-5 .bold-art img {
+  inline-size: auto;
+  block-size: min(100%, 12rem);
+  max-block-size: 100%;
+  margin-inline: auto;
+  border-radius: .24rem;
+  aspect-ratio: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px #2d1b4660);
+}
+.project-5 .bold-art img:first-child { transform: rotate(-7deg); }
+.project-5 .bold-art img:last-child { transform: rotate(7deg); }
+.list .project-5 .bold-art { gap: .23rem; }
+.list #vwplus-case .vw-preview-device { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #vwplus-case .vw-preview-device { transition: opacity 250ms ease-out, transform 320ms cubic-bezier(.16, 1, .3, 1); }
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  #vwplus-case .vw-preview-device { opacity: 1; transform: none; }
+}
+@media (max-width: 400px) {
+  .opening-services { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .65rem; }
+  .opening .opening-services a { font-size: .82rem; }
+  .project-5 .bold-art { gap: .37rem; }
+}

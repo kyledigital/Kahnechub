@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-GB"><head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Kyle | Kahnec Hub</title>
   <meta name="description" content="Bring a business challenge, an unfinished idea or a marketing goal. Enquire with Kyle Hector, book a discovery call or start a WhatsApp conversation.">
@@ -37,20 +37,43 @@
   <meta name="twitter:image:alt" content="Kahnec Hub: your marketing team, without the overhead. Work directly with Kyle Hector.">
   <meta name="twitter:title" content="Contact Kyle | Kahnec Hub">
   <meta name="twitter:description" content="Bring a business challenge, an unfinished idea or a marketing goal. Enquire with Kyle Hector, book a discovery call or start a WhatsApp conversation.">
-<link rel="stylesheet" href="assets/css/creative-strategy.css?v=pages-1"><script src="assets/js/page-routes.js?v=pages-1"></script><link rel="stylesheet" href="assets/css/site-pages.css?v=1"><link rel="stylesheet" href="assets/css/edition.css?v=studio-type-1">
+<link rel="stylesheet" href="assets/css/creative-strategy.css?v=pages-1"><script src="assets/js/page-routes.js?v=pack-1212"></script><link rel="stylesheet" href="assets/css/site-pages.css?v=1"><link rel="stylesheet" href="assets/css/edition.css?v=studio-type-1">
+  <link rel="stylesheet" href="assets/css/connect-contact.css">
+  <script defer src="assets/js/connect-contact.js"></script>
+<link rel="stylesheet" href="assets/css/connect-nav.css">
+<script src="assets/js/connect-nav.js" defer></script>
 </head>
 <body class="phase-site hub-home partner-home site-pages" data-edition="contact">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="nav">
-    <div class="shell nav-inner">
-      <a href="index.html" class="logo" aria-label="Kahnec Hub home"><img src="assets/images/kahnec-logo-full-res.png" alt="Kahnec Hub" width="218" height="70"></a>
-      <nav aria-label="Main navigation"><ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><details class="nav-service-menu"><summary>Services <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></summary><div class="nav-service-links"><a href="marketing-partner.html">Marketing Partner</a><a href="paid-advertising.html">Paid Ads &amp; Growth</a><a href="creative-projects.html">Creative &amp; Digital Projects</a><a href="services.html">All services and resources</a><a href="creative-strategy.html">Creative Strategy &amp; Concepts</a></div></details></li>
-        <li><a href="work.html#results">Our Work</a></li><li><a href="about.html#about">Meet Kyle</a></li><li><a href="blog/index.html">Insights</a></li>
-        <li class="mobile-booking"><a href="contact.html#contact" aria-current="page">Let’s Talk Marketing</a></li>
-      </ul></nav>
-      <div class="nav-right"><a class="button button-primary desk" href="contact.html#contact" aria-current="page">Let’s Talk</a><button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">Menu <span aria-hidden="true">+</span></button></div>
+  <header class="connect-nav">
+    <div class="connect-bar">
+      <a class="connect-home" href="index.html" aria-label="Kahnec Hub home">
+        <img src="assets/images/kahnec-logo-full-res.png" width="500" height="500" alt="Kahnec Hub">
+      </a>
+      <nav class="connect-menu" aria-label="Main navigation">
+        <button type="button" id="connect-toggle" aria-expanded="false" aria-controls="connect-links" hidden>
+          <span>Menu</span><span aria-hidden="true">+</span>
+        </button>
+        <div id="connect-links">
+          <details class="connect-services">
+            <summary>Services <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></summary>
+            <div class="connect-options">
+              <a href="services.html">All services</a>
+              <a href="index.html#studio">Explore the studio</a>
+              <a href="marketing-partner.html">Ongoing marketing support</a>
+              <a href="paid-advertising.html">Paid advertising</a>
+              <a href="index.html#ads">Campaign examples</a>
+              <a href="creative-projects.html">Creative &amp; digital projects</a>
+              <a href="creative-strategy.html">Creative strategy</a>
+              <a href="services.html#start-here">Help me choose a service</a>
+            </div>
+          </details>
+          <a href="work.html#results">Work</a>
+          <a href="about.html">Meet Kyle</a>
+          <a href="blog/index.html">Studio notes</a>
+        </div>
+      </nav>
+      <a class="connect-start" href="#contact" aria-current="page">Start a project <span aria-hidden="true">→</span></a>
     </div>
   </header>
   <main id="main">
@@ -60,22 +83,38 @@
         <h1 id="contact-heading">Tell me about <em>your project.</em></h1>
         <p class="contact-lead">A rough idea is fine. I’ll reply by email.</p>
         <div class="contact-person">
-          <img src="assets/images/kyle-hector-open-avatar.webp" width="72" height="88" alt="" loading="eager" decoding="async">
+          <img src="assets/images/kyle-hector-open-editorial.webp" width="720" height="450" alt="" loading="eager" decoding="async">
           <p><strong>Kyle Hector</strong><span>Independent marketing studio · Jamaica</span></p>
         </div>
       </div>
       <div class="contact-form-card">
         <h2 id="contact-brief-title" class="sr-only">Enquiry form</h2>
         <form id="contactForm" aria-labelledby="contact-brief-title" class="lead-form enquiry-form" action="https://formspree.io/f/mwvazgeb" method="POST" data-form-key="contact" data-lead-source="contact_form" data-referring-section="contact" data-track-submit="submit_contact_form">
+          <div class="full" id="service-fallback"><label for="contact-service">Service</label><select id="contact-service" name="service"><option>Not sure yet</option><option>Ongoing Marketing Support</option><option value="Paid Advertising &amp; Strategy">Paid Advertising</option><option>Creative &amp; Digital Projects</option><option>Creative Strategy &amp; Concept Development</option></select></div>
+          <div class="full project-choice-field" hidden>
+            <label for="contact-project">What do you need?</label>
+            <select id="contact-project" name="project_type" disabled>
+              <option>Not sure yet</option>
+              <option data-service="Creative &amp; Digital Projects">Website or landing page</option>
+              <option data-service="Creative &amp; Digital Projects">Graphics and video</option>
+              <option data-service="Creative &amp; Digital Projects">AI video &amp; animation</option>
+              <option data-service="Ongoing Marketing Support">Social media management</option>
+              <option data-service="Paid Advertising &amp; Strategy">Meta Ads and Google Ads</option>
+              <option data-service="Paid Advertising &amp; Strategy" value="Paid campaigns and account management">Paid campaign management</option>
+              <option data-service="Ongoing Marketing Support">Monthly support</option>
+              <option data-service="Creative &amp; Digital Projects">Custom AI tool</option>
+              <option data-service="Creative Strategy &amp; Concept Development" value="Creative strategy">Creative strategy</option>
+              <option data-service="Creative &amp; Digital Projects" value="Creative project">Other creative project</option>
+            </select>
+          </div>
           <div><label for="contact-name">Name <span>(required)</span></label><input id="contact-name" name="name" autocomplete="name" required=""></div>
           <div><label for="contact-email">Email <span>(required)</span></label><input id="contact-email" name="email" type="email" autocomplete="email" required=""></div>
           <div class="full"><label for="contact-business">Business / website <span>(optional)</span></label><input id="contact-business" name="business" autocomplete="organization"></div>
-          <div class="full"><label for="contact-service">What do you need?</label><select id="contact-service" name="service"><option>Not sure yet</option><option>Ongoing Marketing Support</option><option value="Paid Advertising &amp; Strategy">Paid Advertising</option><option>Creative &amp; Digital Projects</option><option>Creative Strategy &amp; Concept Development</option></select></div>
-          <div class="full"><label for="contact-message">Project details <span>(required)</span></label><p class="contact-field-hint" id="contact-message-hint">Include your ideal start date if you have one.</p><textarea id="contact-message" name="message" rows="4" required="" aria-describedby="contact-message-hint"></textarea></div>
-          <input type="hidden" name="project_type"><input type="hidden" name="recommended_service" data-quiz-field="recommended_service">
+          <div class="full"><label for="contact-message">Project details <span>(required)</span></label><textarea id="contact-message" name="message" rows="4" required="" aria-describedby="contact-message-hint" placeholder="What are you working on?"></textarea><p class="contact-field-hint" id="contact-message-hint">Include your ideal start date if you have one.</p></div>
+          <input type="hidden" name="recommended_service" data-quiz-field="recommended_service">
           <div class="full"><button class="button button-primary" type="submit" data-loading-text="Sending enquiry…">Send enquiry </button><div class="form-status" role="status" aria-live="polite"></div><p class="privacy-note">Your details are used to respond to this enquiry. <a href="privacy.html">Privacy notice</a>.</p></div>
         </form></div><aside class="contact-secondary" aria-labelledby="contact-alternatives-title"><h2 id="contact-alternatives-title">Call or message me</h2><a class="edition-link js-book-call" href="https://calendly.com/kylehector/15min" data-track="click_discovery_cta" data-track-location="contact">Book a 15-minute call</a><div class="contact-links"><a href="mailto:kylehector12@gmail.com" data-kh-href="emailHref">Email Kyle </a><a class="button whatsapp-button" href="https://wa.me/18768547105" data-kh-href="whatsappHref" target="_blank" rel="noopener noreferrer" data-track="click_whatsapp" data-track-location="contact"><svg class="whatsapp-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M27 15.6a11 11 0 0 1-16.3 9.6L5 27l1.8-5.5A11 11 0 1 1 27 15.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path><path d="M11.8 9.8c-.5-.3-1.3-.2-1.6.4-.8 1.3-.6 2.8.1 4.2 1.3 2.6 3.3 4.7 6 6 1.4.7 3 .9 4.2.1.6-.4.8-1.1.4-1.6l-1.6-2c-.3-.4-.8-.5-1.2-.2l-1.3.9a8.6 8.6 0 0 1-3.6-3.6l.9-1.3c.3-.4.2-.9-.2-1.2Z" fill="currentColor"></path></svg><span>Chat on WhatsApp</span><span class="sr-only"> (opens in a new tab)</span></a></div><div class="contact-guide"><button type="button" class="text-link finder-entry" data-finder-open="" hidden="">Help me choose a service</button></div></aside><details class="page-disclosure contact-questions" id="contact-questions"><summary>Project questions</summary><div class="faq"><details><summary>What if I only have an idea?</summary><p>We can shape the idea into a brief together, as a one-off project or part of monthly support.</p></details><details><summary>What does ongoing support include?</summary><p>We agree what I’ll plan, make and manage each month, how much time I’ll set aside and what I’ll report back.</p></details><details><summary>Can I book paid advertising separately?</summary><p>Yes. I can run Google or Meta ads with your existing website. Ad spend and any website changes are priced separately.</p></details><details><summary>Can I book one project?</summary><p>Yes. That might be a film, a website or learning materials. We’ll agree the brief first.</p></details><details><summary>When will I get a quote?</summary><p>Once we agree the work and timing, I’ll give you a quote before we start.</p></details><details><summary>Can we work together outside Jamaica?</summary><p>Yes. We’ll work remotely and agree how to stay in touch across time zones.</p></details></div></details></div></section></main>
-  <footer><div class="shell footer-top"><div><a class="footer-brand" href="index.html">Kahnec Hub</a></div><div class="footer-links"><a href="services.html#services">Services</a><a href="work.html#results">Our Work</a><a href="about.html#about">About</a><a href="blog/index.html">Insights</a><a href="privacy.html">Privacy</a><a href="contact.html#contact" aria-current="page">Contact</a><a href="creative-strategy.html">Creative Strategy</a><a class="footer-whatsapp" href="https://wa.me/18768547105" data-kh-href="whatsappHref" target="_blank" rel="noopener noreferrer" aria-label="Chat with Kyle on WhatsApp (opens in a new tab)" data-track="click_whatsapp" data-track-location="floating">WhatsApp Kyle</a></div></div><div class="shell footer-base"><span>© 2026 Kahnec Hub · Kyle Hector</span><span>Based in Jamaica</span></div></footer>
+  <footer><div class="shell footer-top"><div><a class="footer-brand" href="index.html">Kahnec Hub</a></div><div class="footer-links"><a href="services.html#services">Services</a><a href="work.html#results">Work</a><a href="about.html#about">Meet Kyle</a><a href="blog/index.html">Studio notes</a><a href="privacy.html">Privacy</a><a href="#contact" aria-current="page">Contact</a><a href="creative-strategy.html">Creative strategy</a><a class="footer-whatsapp" href="https://wa.me/18768547105" data-kh-href="whatsappHref" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Kyle (opens in a new tab)" data-track="click_whatsapp" data-track-location="floating">WhatsApp Kyle</a></div></div><div class="shell footer-base"><span>© 2026 Kahnec Hub · Kyle Hector</span><span>Based in Jamaica</span></div></footer>
   <dialog id="service-finder" class="service-finder" aria-labelledby="finder-title" aria-describedby="finder-intro">
     <div class="finder-head">
       <div><p class="finder-brand">Kahnec service guide</p><h2 id="finder-title" tabindex="-1">Find your starting point.</h2></div>
