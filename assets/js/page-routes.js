@@ -58,7 +58,7 @@
     const link=e.target.closest('a[href]');
     if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target==='_blank') return;
     if (link.origin!==location.origin) return;
-    const control=link.closest('dialog') ? (select('#film-pack[open]') ? select('#open-pack') : select('[data-film-source]')) : link;
+    const control=link.closest('dialog') ? (select('#film-pack[open]') ? select('[data-pack-active]') : select('[data-film-source]')) : link;
     save(control);
   });
   const show = id => {

@@ -44,12 +44,11 @@
       : button.querySelector('.portrait') ? 'portrait' : 'wide';
     origin ||= button;
     current = button;
-    // In the pack the visitor can sample another category without losing
-    // their place or changing the active filter in the gallery behind it.
+    // Pack playback follows the sleeve order, independent of gallery filters.
     const programme = dialog.dataset.programme;
-    const posters = [...grid.querySelectorAll('.film-item')]
-      .filter(item => programme ? item.dataset.category === programme : !item.hidden)
-      .map(item => item.querySelector('.film'));
+    const posters = programme
+      ? programme.split(' ').map(id=>grid.querySelector('.film[data-video="'+id+'"]')).filter(Boolean)
+      : [...grid.querySelectorAll('.film-item:not([hidden]) .film')];
     const poster = button.closest('.film-item').querySelector('.film');
     upcoming = posters[(posters.indexOf(poster) + 1) % posters.length];
     next.hidden = posters.length < 2;
