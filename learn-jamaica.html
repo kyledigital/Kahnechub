@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB" data-edition="learn-jamaica">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Jamaica · A playable cultural atlas | Kahnec Hub</title>
+<meta name="description" content="How Kyle Hector turned a book about Jamaica into an interactive atlas, browser games and useful tools. Play Dandy Shandy and explore the Island Arcade.">
+<link rel="canonical" href="https://kahnechub.com/learn-jamaica.html">
+<meta property="og:title" content="Learn Jamaica · A playable cultural atlas | Kahnec Hub">
+<meta property="og:description" content="How Kyle Hector turned a book about Jamaica into an interactive atlas, browser games and useful tools. Play Dandy Shandy and explore the Island Arcade.">
+<meta property="og:image" content="https://kahnechub.com/assets/images/learn-jamaica/atlas.webp">
+<link rel="icon" type="image/png" href="assets/images/kahnec-logo-full-res.png">
+<link rel="preload" as="font" href="assets/fonts/outfit-latin.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/edition.css">
+<link rel="stylesheet" href="assets/css/connect-nav.css?v=games-1">
+<link rel="stylesheet" href="assets/css/game-pages.css">
+<script defer src="assets/js/connect-nav.js"></script>
+<script type="module" src="assets/js/game-pages.js"></script>
+<script>
+    // Retain the existing production analytics container; keep review traffic separate.
+    if (['kahnechub.com', 'www.kahnechub.com'].includes(location.hostname)) {
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WWCDJQKT');
+    }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="connect-nav">
+    <div class="connect-bar">
+      <a class="connect-home" href="index.html" aria-label="Kahnec Hub home">
+        <img src="assets/images/kahnec-logo-full-res.png" width="500" height="500" alt="Kahnec Hub">
+      </a>
+      <nav class="connect-menu" aria-label="Main navigation">
+        <button type="button" id="connect-toggle" aria-expanded="false" aria-controls="connect-links" hidden>
+          <span>Menu</span><span aria-hidden="true">+</span>
+        </button>
+        <div id="connect-links">
+          <details class="connect-services">
+            <summary>Services <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></summary>
+            <div class="connect-options">
+              <a href="services.html">All services</a>
+              <a href="index.html#studio">Explore the studio</a>
+              <a href="marketing-partner.html">Ongoing marketing support</a>
+              <a href="paid-advertising.html">Paid advertising</a>
+              <a href="index.html#ads">Campaign examples</a>
+              <a href="creative-projects.html">Creative &amp; digital projects</a>
+              <a href="creative-strategy.html">Creative strategy</a>
+              <a href="services.html#start-here">Help me choose a service</a>
+            </div>
+          </details>
+          <a href="game-development.html">Game development</a>
+          <a href="work.html#results" aria-current="location">Work</a>
+          <a href="about.html">Meet Kyle</a>
+          <a href="blog/index.html">Studio notes</a>
+        </div>
+      </nav>
+      <a class="connect-start" href="contact.html?service=Web%20game%20development&amp;project_type=Web%20game%20development#contact">Start a project</a>
+    </div>
+  </header>
+<main id="main">
+
+  <section class="case-hero">
+    <div class="wrap duo">
+      <div class="pitch">
+        <p class="over"><a href="work.html#proof-games">Selected work</a> <span>/</span> Independent project</p>
+        <h1>Learn <em>Jamaica.</em></h1>
+        <p class="lead">I built a playable atlas and arcade around my book about Jamaica. Explore a parish, finish a familiar saying or step back into the schoolyard.</p>
+        <div class="actions"><a class="action" href="#arcade">Play the games</a><a class="under" href="https://learnjamaica.com/" target="_blank" rel="noopener noreferrer">Visit Learn Jamaica<span class="sr-only"> (opens in a new tab)</span></a></div>
+      </div>
+      <figure class="atlas"><a href="https://learnjamaica.com/alive/" target="_blank" rel="noopener noreferrer"><img src="assets/images/learn-jamaica/atlas.webp" width="940" height="600" alt="Jamaica Alive map with illustrated pins for the fourteen parishes." decoding="async" fetchpriority="high"><span class="atlas-caption">Explore Jamaica Alive<span class="sr-only"> (opens in a new tab)</span></span></a></figure>
+    </div>
+  </section>
+  <section class="origin wrap section duo" id="anansi">
+    <div class="character">
+      <div class="portrait"><img src="assets/images/learn-jamaica/story.webp" width="1312" height="622" alt="The Psychology of Jamaicans on Learn Jamaica, featuring an AI illustration of Kyle signing the book." decoding="async" loading="lazy"><div id="silk-host"></div></div>
+      <div class="scene-controls"><span>Anansi · The site guide</span><button id="replay" type="button" hidden>Replay entrance</button></div>
+    </div>
+    <div>
+      <p class="over">Why I built it</p>
+      <h2>Some stories need <em>a second player.</em></h2>
+      <p>My book, <cite>The Psychology of Jamaicans</cite>, explores how we think and live. Some traditions make more sense when you join in. Someone starts a proverb and you finish it. Someone shows you how to dodge a juice carton and it’s your turn.</p>
+      <p>I built Learn Jamaica so people at home and abroad could keep those traditions alive through play. I gave Anansi, the trickster from our stories, a new job as the site’s guide.</p>
+    </div>
+  </section>
+  <section class="night section" id="arcade">
+    <div class="wrap">
+      <div class="section-head"><div><p class="over">Four playable examples</p><h2>Island <em>Arcade.</em></h2></div>
+        <a class="under" href="https://learnjamaica.com/alive/arcade.html" target="_blank" rel="noopener noreferrer">Browse the full arcade<span class="sr-only"> (opens in a new tab)</span></a></div>
+      <div class="play-tabs" aria-label="Choose a game"><a href="#dandy-shandy">Dandy Shandy</a><a href="#proverb-showdown">Proverb Showdown</a><a href="#pushcart">Pushcart Derby</a><a href="#pickleball">Island Pickleball</a></div>
+      <article class="playable" id="dandy-shandy">
+        <a href="https://learnjamaica.com/alive/dandy-shandy.html" target="_blank" rel="noopener noreferrer" aria-label="Play Dandy Shandy on Learn Jamaica in a new tab"><img src="assets/images/learn-jamaica/dandy.webp" width="1600" height="900" alt="Jumping over a low throw with the Jamaican flag above the yard." decoding="async" loading="lazy" srcset="assets/images/learn-jamaica/dandy-800.webp 800w, assets/images/learn-jamaica/dandy.webp 1600w" sizes="(max-width: 780px) 90vw, 53vw"></a>
+        <div><p class="over">A schoolyard game in 3D</p><h3>Dandy Shandy</h3><p>Two throwers, one juice carton. Dodge or jump with your thumbs on a phone or use the arrow keys on a computer.</p>
+          <div class="actions"><a class="action" href="https://learnjamaica.com/alive/dandy-shandy.html" target="_blank" rel="noopener noreferrer">Play Dandy Shandy<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </div>
+      </article>
+      <article class="playable" id="proverb-showdown">
+        <a href="https://learnjamaica.com/alive/proverb-showdown.html" target="_blank" rel="noopener noreferrer" aria-label="Play Proverb Showdown on Learn Jamaica in a new tab"><img src="assets/images/learn-jamaica/proverb.webp" width="1260" height="900" alt="An illustrated Jamaican proverb with three choices for the missing word." decoding="async" loading="lazy"></a>
+        <div><p class="over">Learning through context</p><h3>Proverb Showdown</h3><p>Choose the word that completes the saying. After each answer, the game explains what the proverb means. The next round draws a fresh set of five cards.</p>
+          <div class="actions"><a class="action" href="https://learnjamaica.com/alive/proverb-showdown.html" target="_blank" rel="noopener noreferrer">Play Proverb Showdown<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="under change" hidden aria-pressed="false">Reveal the answer</button></div>
+        </div>
+      </article>
+      <article class="playable" id="pushcart">
+        <a href="https://learnjamaica.com/alive/pushcart.html" target="_blank" rel="noopener noreferrer" aria-label="Play Pushcart Derby on Learn Jamaica in a new tab"><img src="assets/images/learn-jamaica/derby.webp" width="1600" height="900" alt="A wooden pushcart crosses the first checkpoint in a road race." decoding="async" loading="lazy"></a>
+        <div><p class="over">A race against the clock</p><h3>Pushcart Derby</h3><p>Steer through eight bends and brake for the tight corners. Switch from the chase camera to the rider’s view and try to beat your time.</p>
+          <div class="actions"><a class="action" href="https://learnjamaica.com/alive/pushcart.html" target="_blank" rel="noopener noreferrer">Play Pushcart Derby<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </div>
+      </article>
+      <article class="playable" id="pickleball">
+        <a href="https://learnjamaica.com/alive/pickleball.html" target="_blank" rel="noopener noreferrer" aria-label="Play Island Pickleball on Learn Jamaica in a new tab"><img src="assets/images/learn-jamaica/pickleball.webp" width="1360" height="920" alt="A rally on the court with the coach’s tip alongside the game." decoding="async" loading="lazy"></a>
+        <div><p class="over">Feedback as you play</p><h3>Island Pickleball</h3><p>Drag and release to serve. In Coach mode, a tip beside the court helps you find the next shot while the computer returns the ball.</p>
+          <div class="actions"><a class="action" href="https://learnjamaica.com/alive/pickleball.html" target="_blank" rel="noopener noreferrer">Play Island Pickleball<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+  <section class="section wrap duo useful">
+    <div><p class="over">Beyond the arcade</p><h2>Make it useful <em>tomorrow, too.</em></h2>
+      <p>A game may be the first visit. A new word or a practical question can bring someone back.</p>
+      <p>In <strong>Price My Work</strong>, enter your costs and time to work out what to charge in Jamaican dollars. <strong>Slang of the Day</strong> offers a different kind of practice. Read a line of Patwa and try to work out the meaning from context.</p>
+      <div class="actions"><a class="under" href="https://learnjamaica.com/workshop.html#quote" target="_blank" rel="noopener noreferrer">Try Price My Work<span class="sr-only"> (opens in a new tab)</span></a><a class="under" href="https://learnjamaica.com/slang.html" target="_blank" rel="noopener noreferrer">Slang of the Day<span class="sr-only"> (opens in a new tab)</span></a></div>
+    </div>
+    <a class="tool-screen" href="https://learnjamaica.com/workshop.html#quote" target="_blank" rel="noopener noreferrer"><img src="assets/images/learn-jamaica/workshop.webp" width="1400" height="970" alt="Open the Price My Work tool, with fields for supplies, working time and hourly pay." decoding="async" loading="lazy"></a>
+  </section>
+  <section class="section films" id="films">
+    <div class="wrap film-spread">
+      <div><p class="over">Three short films</p><h2>Learn Jamaica <em>on film.</em></h2>
+        <p>Watch the launch, meet Anansi and hear how the first book came together. <span id="film-note">Select a film to load its Instagram player.</span></p></div>
+      <div class="releases"><a class="release" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/p/DhORN3VhCeD/">
+        <img src="assets/images/learn-jamaica/launch.webp" width="480" height="852" alt="" decoding="async" loading="lazy"><span><strong>Launching Learn Jamaica</strong><small>Instagram Reel · 1:28</small><span class="sr-only"> Watch on Instagram</span></span></a>
+      <a class="release" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/p/DhOsysqAa-7/">
+        <img src="assets/images/learn-jamaica/anansi.webp" width="480" height="852" alt="" decoding="async" loading="lazy"><span><strong>Meet Anansi</strong><small>Instagram Reel · 0:26</small><span class="sr-only"> Watch on Instagram</span></span></a>
+      <a class="release" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/p/Dg6Ir-PBuIP/">
+        <img src="assets/images/learn-jamaica/book.webp" width="480" height="852" alt="" decoding="async" loading="lazy"><span><strong>The book that started it</strong><small>Instagram Reel · 0:58</small><span class="sr-only"> Watch on Instagram</span></span></a>
+      </div>
+    </div>
+  </section>
+  <section class="signoff"><div class="wrap">
+    <div><h2>What could your audience play?</h2><p>Let’s turn a lesson, a campaign or a story into a web game.</p></div>
+    <div class="actions"><a class="action" href="contact.html?service=Web%20game%20development&amp;project_type=Web%20game%20development#contact">Plan a game</a><a class="under" href="game-development.html">Web game development</a></div>
+  </div></section>
+
+</main>
+<footer><p>© 2026 Kahnec Hub · Kyle Hector</p><div><a href="services.html">Services</a><a href="work.html#results">Work</a><a href="about.html#about">Meet Kyle</a><a href="blog/index.html">Studio notes</a><a href="privacy.html">Privacy</a><a href="contact.html#contact">Contact</a></div></footer>
+</body></html>

@@ -1385,6 +1385,7 @@
           ['content', 'Get content to post'],
           ['concept', 'Plan a campaign or content idea'],
           ['landing', 'Build a landing page'],
+          ['game', 'Build a browser game'],
           ['deck', 'Make a pitch deck or proposal'],
           ['ongoing', 'Get monthly marketing help'],
           ['unsure', 'Not sure yet']
@@ -1414,6 +1415,7 @@
           ['campaign_setup', 'A campaign setup'],
           ['better_ads', 'Better ads'],
           ['landing_page', 'A landing page'],
+          ['game', 'A mobile-friendly browser game'],
           ['videos_content', 'Videos or content'],
           ['video_editing', 'Video editing'],
           ['presentation_deck', 'A presentation deck'],
@@ -1488,6 +1490,16 @@
         prefillService: 'Landing Page Setup',
         prefillProjectType: 'Project based work'
       },
+      game: {
+        service: 'Web game development',
+        copy: 'I can turn your idea into a game people can open from a link and play on a phone or computer.',
+        cta: 'Discuss a game',
+        href: '#contact',
+        prefillService: 'Web game development',
+        prefillProjectType: 'Web game development',
+        secondaryCta: 'See how it works',
+        secondaryHref: 'game-development.html'
+      },
       deck: {
         service: 'Presentation Deck Design',
         copy: 'I can shape your notes and slides into a pitch, report or proposal.',
@@ -1542,6 +1554,10 @@
 
     function getRecommendedResult() {
       const goals = getAnswerValues('goal');
+
+      if (hasAnswer('goal', 'game') || hasAnswer('need', 'game')) {
+        return results.game;
+      }
 
       if (hasAnswer('goal', 'unsure') || !goals.length) {
         return results.strategy;
@@ -1618,9 +1634,28 @@
       applyContactPrefill(form, result.prefillService || result.service, result.prefillProjectType || '');
     }
 
+    // Keep keyboard focus on an answer until the visitor moves to the next step.
+    function refreshAnswers(step) {
+      const values = getAnswerValues(step.key);
+      for (const option of optionsElement.children) {
+        const selected = values.includes(option.dataset.matchValue);
+        option.classList.toggle('is-selected', selected);
+        option.setAttribute('aria-pressed', String(selected));
+      }
+      if (selectedCount) {
+        selectedCount.textContent = step.allowMultiple && values.length ? `${values.length} selected` : '';
+      }
+      nextButton.disabled = !values.length;
+    }
+
+    function focusMatchHeading(heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      root.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+
     function renderStep() {
       const step = steps[currentStep];
-      const selectedValues = getAnswerValues(step.key);
 
       stepLabel.textContent = `Step ${currentStep + 1} of ${steps.length}`;
       progress.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
@@ -1628,19 +1663,14 @@
       if (matchHint) {
         matchHint.textContent = step.allowMultiple ? 'Choose one or more.' : 'Choose one.';
       }
-      if (selectedCount) {
-        selectedCount.textContent = step.allowMultiple && selectedValues.length ? `${selectedValues.length} selected` : '';
-      }
       optionsElement.innerHTML = '';
 
       step.options.forEach(([value, label]) => {
-        const isSelected = selectedValues.includes(value);
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = `match-option${isSelected ? ' is-selected' : ''}`;
+        button.className = 'match-option';
         button.innerHTML = `<span>${label}</span>`;
         button.dataset.matchValue = value;
-        button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
         button.addEventListener('click', () => {
           if (step.allowMultiple) {
             const nextValues = getAnswerValues(step.key).slice();
@@ -1658,7 +1688,7 @@
             answers[step.key] = value;
           }
 
-          renderStep();
+          refreshAnswers(step);
           if (!step.allowMultiple) {
             nextButton.focus();
           }
@@ -1667,8 +1697,9 @@
       });
 
       backButton.disabled = currentStep === 0;
-      nextButton.disabled = !getAnswerValues(step.key).length;
+      refreshAnswers(step);
       nextButton.textContent = currentStep === steps.length - 1 ? 'See my match' : 'Next';
+      focusMatchHeading(questionElement);
     }
 
     function renderResult() {
@@ -1687,13 +1718,14 @@
           <h3>${result.service}</h3>
           <p>${result.copy}</p>
           <div class="match-result-actions">
-            <a class="match-result-primary" href="${result.href}" data-match-primary>${result.cta} &rarr;</a>
+            <a class="match-result-primary" href="${result.href}" data-match-primary>${result.cta}</a>
             ${result.secondaryCta ? `<a class="match-result-secondary" href="${result.secondaryHref}">${result.secondaryCta}</a>` : ''}
           </div>
           <button type="button" class="match-retake" data-match-retake>Start again</button>
         </div>
       `;
 
+      focusMatchHeading(resultContainer.querySelector('h3'));
       const primaryCta = resultContainer.querySelector('[data-match-primary]');
       if (primaryCta) {
         if (result.openTab) {

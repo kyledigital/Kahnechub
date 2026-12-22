@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // main.js already resolves service aliases and adds specialist services.
   const source = service.value;
   const matching = [...project.options].find(option =>
-    option.value === type && (source === undecided || option.dataset.service === source)
+    option.value === (type || source) && (source === undecided || option.dataset.service === source)
   );
 
   if (matching) {
@@ -43,9 +43,13 @@ document.addEventListener('DOMContentLoaded', () => {
   function syncChoice() {
     const option = project.selectedOptions[0];
     service.value = option.dataset.service || undecided;
-    message.placeholder = project.value === 'Website or landing page'
-      ? 'What should visitors do on your site?'
-      : 'What are you working on?';
+    if (project.value === 'Web game development') {
+      message.placeholder = 'Who will play your game, and what will they do?';
+    } else if (project.value === 'Website or landing page') {
+      message.placeholder = 'What should visitors do on your site?';
+    } else {
+      message.placeholder = 'What are you working on?';
+    }
   }
 
   // Leave space for the visitor's own words. Never replace an edited draft.

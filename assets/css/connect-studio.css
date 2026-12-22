@@ -181,7 +181,6 @@ html[data-edition="index"] body { background:var(--edition-paper); }
 #studio .capability-visual figcaption a { text-decoration:underline; text-underline-offset:4px; }
 #studio .capability-copy h3 { margin:0; max-width:20ch; font-size:clamp(30px,3.1vw,54px); text-wrap:balance; }
 #studio .capability-cta {padding:12px 19px; color:var(--edition-paper);font-size:16px; border:0; border-radius:6px; background:var(--edition-plum);gap:14px}
-#studio .capability-cta::after {content:"→";color:var(--edition-citron);}
 #studio .capability-cta:hover {background:var(--edition-violet)}
 #studio .capability-footer {border-color:var(--line); font-size:16px; margin-top:24px; padding-top:12px;}
 #studio .capability-footer a,#studio .capability-more {color:var(--edition-violet); gap:10px; margin-block:0}
