@@ -178,14 +178,11 @@ html.reading-camp, html.reading-camp body {overflow:hidden!important}
  color:var(--edition-plum);background:var(--edition-paper);border:2px solid var(--edition-plum);
  box-shadow:0 3px 0 var(--edition-plum),0 5px 8px #24163230;
 }
-#trail-reader .trail-controls svg {width:28px;height:auto;stroke-width:2.5;flex-shrink:0}
-#trail-reader [data-action=prev] svg{rotate:180deg}
 #trail-reader [data-action=prev][aria-disabled=true]{background:#fff9;box-shadow:none;opacity:.63;cursor:default}
 #trail-reader [data-action=prev][aria-disabled=false]:hover{background:#fff}
 #trail-reader .trail-controls [data-action=next] {
  background:var(--edition-plum);color:var(--edition-paper);box-shadow:0 3px 0 #1c0a32,0 5px 9px #24163240;
 }
-#trail-reader [data-action=next] svg {color:var(--edition-citron)}
 #trail-reader .trail-controls [data-action=next]:hover {background:#231440}
 #trail-reader .trail-controls [data-action]:not([aria-disabled=true]):active {transform:translateY(2px);box-shadow:none}
 .trail-progress{display:grid;justify-items:center;text-align:center;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -197,11 +194,6 @@ html.reading-camp, html.reading-camp body {overflow:hidden!important}
 #trail-reader [data-index]:hover::before{background:var(--edition-violet)}
 #trail-reader [aria-current=page]::before{background:var(--edition-plum)}
 #trail-reader [data-index]:focus-visible{outline-offset:-1px}
-@media(prefers-reduced-motion:no-preference){
- #trail-reader .trail-controls svg {transition:translate .18s ease}
- #trail-reader [data-action=next]:is(:focus-visible,:hover) svg {translate:4px}
- #trail-reader [data-action=prev][aria-disabled=false]:is(:focus-visible,:hover) svg {translate:-4px}
-}
 #trail-reader .trail-announce {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 #trail-reader .trail-turn {position:absolute;inset:0;width:50%;transform-style:preserve-3d;transform-origin:right center;pointer-events:none;z-index:7}
 #trail-reader .turn-forward {left:50%;transform-origin:left center;}
@@ -253,7 +245,6 @@ html.reading-camp, html.reading-camp body {overflow:hidden!important}
  #trail-reader .trail-continue strong{display:block;font-size:21px;letter-spacing:-.03em;margin-bottom:5px}
  #trail-reader .trail-controls {margin-top:9px;gap:5px;container-type:inline-size}
  #trail-reader .trail-controls [data-action]{width:32%;min-height:48px;font-size:clamp(13px,4.4cqw,17px);gap:1.5cqw}
- #trail-reader .trail-controls svg {width:clamp(17px,6cqw,24px)}
  .trail-progress{flex:1;min-width:0}
  .trail-page {font-size:clamp(14px,4.6cqw,17px)}
  .trail-tip {font-size:clamp(11px,3.55cqw,14px);letter-spacing:-.02em}

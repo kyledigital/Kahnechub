@@ -52,7 +52,6 @@
       entry.toggleAttribute('data-earned',completed());
     }
   };
-  const arrow = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h17M13 5l7 7-7 7"/></svg>';
   const ticks = () => cluePages.map((n,i)=>'<span class="trail-tick '+ (found.has(n)?'is-stamped':'')+'">'+(found.has(n)?'✓':i+1)+'</span>').join('');
   const draw = svg => '<svg class="trail-icon" aria-hidden="true" viewBox="0 0 68 64" fill="#ffd953" stroke="#143e36" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7">'+svg+'</svg>';
   const init = () => {
@@ -70,7 +69,7 @@
           <div class="trail-picture"></div>
         </div>
         <div class="trail-controls" role="group" aria-label="Comic pages">
-          <button type="button" data-action="prev" aria-label="Previous page">${arrow}<span>Previous</span></button>
+          <button type="button" data-action="prev" aria-label="Previous page">Previous</button>
           <div class="trail-progress">
             <span class="trail-page"></span>
             <span class="trail-tip"></span>
@@ -202,7 +201,7 @@
     notes.innerHTML = `
       <div class="trail-running"><span>The Yellow Trail</span><span>${p.name}</span></div>
       <div class="trail-copy">
-        <div class="trail-sketch">${draw(p.icon)}<svg class="trail-path" aria-hidden="true" viewBox="0 0 222 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 30c52-46 100 47 118 12 18-39-67-27-15 0 52 26 45-52 104-24" stroke-dasharray="4 7"/><path d="M207 9l8 11-13 4" stroke="#143e36" stroke-width="4"/></svg></div>
+        <div class="trail-sketch">${draw(p.icon)}<svg class="trail-path" aria-hidden="true" viewBox="0 0 222 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 30c52-46 100 47 118 12 18-39-67-27-15 0 52 26 45-52 104-24" stroke-dasharray="4 7"/><circle cx="215" cy="20" r="4" fill="#143e36"/></svg></div>
         <h2>${p.title}</h2>
         <p>${p.story}</p>
       </div>
@@ -216,7 +215,7 @@
         <img src="assets/images/trail/patch.webp" width="360" height="360" alt="Embroidered Yellow Trail patch">
         <h2>Mission complete.</h2>
         <p>Three clues, one Yellow Trail patch. It’s yours to keep.</p>
-        <a download="yellow-trail-patch.webp" href="assets/images/trail/patch.webp" data-save-patch>Save patch <span aria-hidden="true">↓</span></a>
+        <a download="yellow-trail-patch.webp" href="assets/images/trail/patch.webp" data-save-patch>Save patch</a>
         <div><button type="button" data-action="back">Read on</button><button type="button" data-action="reset">Play again</button></div>
       </div>`:''}`;
     picture.innerHTML=`<img class="trail-art" draggable="false" alt="${p.alt}" width="720" height="900" src="${art+p.file}-720.webp">
@@ -230,7 +229,7 @@
     get('[data-action=prev]').setAttribute('aria-disabled',String(page===0));
     const next=get('[data-action=next]');
     const label=more?'Next':done?'Finish':firstMissing()===page?'Get hint':'Find clues';
-    next.innerHTML=label+arrow;
+    next.textContent=label;
     next.setAttribute('aria-label',more?'Next page':label);
     alert.textContent=count+'. '+(solved?p.success:p.clue||p.story);
     remember();

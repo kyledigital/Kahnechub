@@ -40,16 +40,28 @@ document.addEventListener('DOMContentLoaded', () => {
     incomingOption.selected = true;
   }
 
+  const prompts = new Map([
+    ['Web game development', 'Who will play your game, and what will they do?'],
+    ['Website or landing page', 'What should visitors do on your site?'],
+    ['Website Design & Development', 'What do you offer, and what should visitors do on your site?'],
+    ['Existing Website Review', 'Share the site address and where visitors seem to get stuck.'],
+    ['Graphics and video', 'What are you promoting, and where will people see it?'],
+    ['AI video & animation', 'What should viewers understand by the end of the film?'],
+    ['Social media management', 'Which channels do you use, and what would you like help with?'],
+    ['Ongoing Marketing Support', 'What takes up most of your marketing time each month?'],
+    ['Paid Advertising & Strategy', 'What are you advertising, and what counts as a good lead for you?'],
+    ['Custom AI tool', 'Which task takes up your time? Walk me through how you do it now.'],
+    ['Creative Strategy & Concept Development', 'Who are you trying to reach, and what do you want them to remember?'],
+    ['Creative & Digital Projects', 'What would you like to make, and who is it for?'],
+    ['Strategy Session', 'What decision would you like to make by the end of the session?'],
+    ['Strategy Call', 'What decision would you like to make by the end of the session?'],
+    ['Presentation Deck Design', 'Who will see your presentation, and what should they take away?']
+  ]);
+
   function syncChoice() {
     const option = project.selectedOptions[0];
     service.value = option.dataset.service || undecided;
-    if (project.value === 'Web game development') {
-      message.placeholder = 'Who will play your game, and what will they do?';
-    } else if (project.value === 'Website or landing page') {
-      message.placeholder = 'What should visitors do on your site?';
-    } else {
-      message.placeholder = 'What are you working on?';
-    }
+    message.placeholder = prompts.get(project.value) || prompts.get(service.value) || 'What are you working on?';
   }
 
   // Leave space for the visitor's own words. Never replace an edited draft.

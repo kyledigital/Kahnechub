@@ -32,7 +32,6 @@
   if(members.length!==gallery.size || new Set(members).size!==gallery.size ||
      members.some(id=>!gallery.has(id))) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
   const shelf=document.createElement('div');
   shelf.className='film-shelf';
   shelf.id='film-packs';
@@ -109,7 +108,7 @@
       </span>
       <span class="sleeve-pocket">
         <strong>${group.lines[0]}<br>${group.lines[1]}</strong>
-        <span class="sleeve-foot"><span>${group.picks.length} films</span><span>Open ${arrow}</span></span>
+        <span class="sleeve-foot"><span>${group.picks.length} films</span><span>Open</span></span>
       </span>`;
     shelf.append(launch);
     launch.addEventListener('click',()=>openPack(group,launch));
@@ -137,16 +136,16 @@
       </div>
       <div class="pack-detail">
         <div class="pack-line">
-          <button type="button" class="pack-prev" aria-label="Previous card">${arrow}</button>
+          <button type="button" class="pack-prev" aria-label="Previous card">Previous</button>
           <div aria-live="polite" aria-atomic="true">
             <p class="pack-type"></p>
             <h3></h3>
             <p class="pack-credit"></p>
           </div>
-          <button type="button" class="pack-next" aria-label="Next card">${arrow}</button>
+          <button type="button" class="pack-next" aria-label="Next card">Next</button>
         </div>
         <div class="pack-actions">
-          <button type="button" id="pack-play"><span aria-hidden="true"></span>Play film</button>
+          <button type="button" id="pack-play">Play film</button>
         </div>
       </div>
     </div>`;
@@ -249,7 +248,7 @@
     line(c,group.lines[1],39,653,91,496);
     rule(c,711);
     line(c,group.picks.length+' films',42,793,42,263);
-    line(c,'Open ↗',533,793,42,215,'right');
+    line(c,'Open',533,793,42,215,'right');
     c.restore();
   }
   async function prepare(group,buttons){

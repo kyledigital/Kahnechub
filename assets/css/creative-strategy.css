@@ -10,9 +10,7 @@
 .partner-home .flow-caption { min-height:3.2em; }
 .flow-point { width:44px; height:44px; }
 .capability-flow li:not(:last-child):after { top:21px; left:calc(50% + 22px); width:calc(100% - 48px); background:#c1a4cc; transform-origin:left; }
-.capability-flow li:not(:last-child):before { content:''; position:absolute; top:18px; left:calc(150% - 32px); width:6px; height:6px; border-top:1.5px solid #c1a4cc; border-right:1.5px solid #c1a4cc; transform:rotate(45deg); }
 .flow-playing .capability-flow li:not(:last-child):after { background:#f3d184; }
-.flow-playing .capability-flow li:not(:last-child):before { border-color:#f3d184; }
 .partner-home .flow-scroll-hint { margin:10px 0 0; color:#ead8f2; font-size:.82rem; line-height:1.5; }
 .flow-point .ideation-spark { fill:#f3d184; stroke:none; transform-box:fill-box; transform-origin:center; }
 .capability-flow button[aria-pressed=true] .ideation-spark,.capability-flow button:hover .ideation-spark { fill:#342352; }

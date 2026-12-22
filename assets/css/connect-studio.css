@@ -31,10 +31,9 @@ html[data-edition="index"] body { background:var(--edition-paper); }
   line-height:1.35; background:none;
 }
 #selected-work .open-label span { display:inline; color:var(--edition-paper); font-variant-numeric:tabular-nums; }
-#selected-work button .open-label::before { content:""; width:9px; height:11px; clip-path:polygon(0 0,100% 50%,0 100%); background:currentColor; }
-#selected-work a .open-label::after { content:"→"; font-size:1.15em; line-height:1; transition:translate .16s; }
-#selected-work a[target] .open-label::after { content:"↗"; }
-#selected-work a:is(:hover,:focus-visible) .open-label::after { translate:3px 0 }
+#selected-work button .open-label { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.28em; text-decoration-color:#dbea7180 }
+#selected-work a .open-label, #selected-work .all-projects { text-decoration:underline; text-underline-offset:.28em; text-decoration-thickness:1px; text-decoration-color:color-mix(in srgb,currentColor 55%,transparent) }
+#selected-work a:is(:hover,:focus-visible) .open-label {text-decoration-color:currentColor}
 #selected-work .all-projects { display:flex; align-items:center; justify-content:space-between; margin-top:36px; padding-top:14px; min-height:56px; border-top:1px solid #e5d9f940; font-size:17px; font-weight:500; color:var(--edition-paper) }
 #selected-work .all-projects span { color:var(--edition-citron); font-size:24px; }
 #selected-work .all-projects:hover {color:var(--edition-citron)}

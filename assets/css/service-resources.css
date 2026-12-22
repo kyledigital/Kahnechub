@@ -75,16 +75,13 @@
 }
 .directory-item > summary::-webkit-details-marker { display: none; }
 .directory-item > summary::after {
-  content: '';
-  width: .45em;
-  height: .45em;
-  flex: none;
-  margin-inline: .4rem;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
+  content:"+" / "";
+  margin-inline:.3rem;
+  flex:none;
+  font-size:1.3em;
+  font-weight:400;
 }
-.directory-item[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.directory-item[open] > summary::after { content:"−" / ""; }
 .directory-description { max-width: 38rem; padding: 0 0 .5rem; }
 .directory-description p { margin: 0; }
 .directory-link, .directory-description .creative-service-link {

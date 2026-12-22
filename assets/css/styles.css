@@ -1561,7 +1561,7 @@ h2.sec-title em {
   line-height: 1.55;
 }
 .deck-card li::before {
-  content: '→';
+  content: '•';
   color: var(--accent);
   flex-shrink: 0;
   font-weight: 700;
@@ -1608,7 +1608,7 @@ h2.sec-title em {
   line-height: 1.55;
 }
 .content-highlight-card li::before {
-  content: '→';
+  content: '•';
   color: #EAF0FF;
   flex-shrink: 0;
   font-weight: 800;
@@ -1711,7 +1711,7 @@ h2.sec-title em {
 }
 .page-proof-card li::before {
   color: #EAF0FF;
-  content: '→';
+  content: '•';
   flex-shrink: 0;
   font-weight: 800;
 }
@@ -1786,7 +1786,7 @@ h2.sec-title em {
 .support-list li::before,
 .offer-card li::before {
   color: var(--accent);
-  content: '→';
+  content: '•';
   flex-shrink: 0;
   font-weight: 800;
 }
@@ -2064,7 +2064,7 @@ h2.sec-title em {
 
 .audit-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 16px 0 20px; }
 .audit-list li { font-size: 0.94rem; color: var(--mid); line-height: 1.6; display: flex; gap: 10px; align-items: flex-start; }
-.audit-list li::before { content: '→'; color: var(--accent); font-weight: 600; flex-shrink: 0; }
+.audit-list li::before { content: '•'; color: var(--accent); font-weight: 600; flex-shrink: 0; }
 
 .form-box {
   background: var(--off);
