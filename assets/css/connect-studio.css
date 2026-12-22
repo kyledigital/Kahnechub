@@ -183,6 +183,7 @@ html[data-edition="index"] body { background:var(--edition-paper); }
 #studio .capability-cta:hover {background:var(--edition-violet)}
 #studio .capability-footer {border-color:var(--line); font-size:16px; margin-top:24px; padding-top:12px;}
 #studio .capability-footer a,#studio .capability-more {color:var(--edition-violet); gap:10px; margin-block:0}
+#panel-content .capability-more {display:flex; font-size:15px}
 #studio :is(a,button):focus-visible {outline-color:var(--edition-violet)}
 #studio .field-toggle, #studio .studio-field {display:none}
 #studio .capability-panels>[hidden] {display:none!important}

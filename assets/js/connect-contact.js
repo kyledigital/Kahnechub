@@ -6,9 +6,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const message = form.elements.message;
   const undecided = 'Not sure yet';
   const incoming = new URLSearchParams(location.search);
-  const type = (incoming.get('project_type') || '').trim().slice(0, 160);
-  // main.js already resolves service aliases and adds specialist services.
-  const source = service.value;
+  // Bookmarks for the original Content Shoot listing should select the same project.
+  const legacyCapture = service.value === 'Content Shoot';
+  const source = legacyCapture ? 'Creative & Digital Projects' : service.value;
+  const type = legacyCapture ? 'Content Capture' : (incoming.get('project_type') || '').trim().slice(0, 160);
   const matching = [...project.options].find(option =>
     option.value === (type || source) && (source === undecided || option.dataset.service === source)
   );
@@ -45,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ['Website or landing page', 'What should visitors do on your site?'],
     ['Website Design & Development', 'What do you offer, and what should visitors do on your site?'],
     ['Existing Website Review', 'Share the site address and where visitors seem to get stuck.'],
+    ['Content Capture', 'What would you like me to capture, and where will you use the photos or videos?'],
     ['Graphics and video', 'What are you promoting, and where will people see it?'],
     ['AI video & animation', 'What should viewers understand by the end of the film?'],
     ['Social media management', 'Which channels do you use, and what would you like help with?'],
